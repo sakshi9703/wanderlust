@@ -1,0 +1,160 @@
+<% layout("/layouts/boilerplate")%>
+
+    <style>
+        #filters-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+/* FILTERS */
+#filters {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  flex: 1;
+  scrollbar-width: none;
+}
+
+#filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filter {
+  text-align: center;
+  min-width: 80px;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.filter:hover {
+  opacity: 1;
+}
+
+.filter i {
+  font-size: 1.2rem;
+}
+
+.filter p {
+  font-size: 0.75rem;
+  margin-top: 0.3rem;
+  white-space: nowrap;
+}
+
+/* TAX TOGGLE */
+.tax-toggle {
+  white-space: nowrap;
+  padding-left: 1rem;
+  border-left: 1px solid #ddd;
+}
+
+.tax-info{
+    display: none;
+  }
+
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+  #filters-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tax-toggle {
+    border-left: none;
+    padding-left: 0;
+    margin-top: 0.5rem;
+    align-self: flex-end;
+  }
+}
+
+    </style>
+    <div id="filters-bar">
+     <div id="filters">
+        <div class="filter ">
+            <div><i class="fa-solid fa-fire"></i></div>
+            <p>Trending</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-bed"></i></div>
+            <p>Rooms</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-city"></i></div>
+            <p>Iconic Cities</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-mountain"></i></div>
+            <p>Mountains</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-regular fa-building"></i></div>
+            <p>Castles</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-person-swimming"></i></div>
+            <p>Amazing Pools</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-tent"></i></div>
+            <p>Camping</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-tractor"></i></div>
+            <p>Farms</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-snowflake"></i></div>
+            <p>Arctic</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-utensils"></i></div>
+            <p>Cuisines</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-dog"></i></div>
+            <p>Pet Friendly</p>
+        </div>
+        </div>
+        <div class="tax-toggle">
+            <div class="form-check-reverse form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+            <label class="form-check-label" for="switchCheckDefault">Display total after taxes</label>
+        </div>
+        </div>
+     </div>
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-1 mt-3">
+        <% for(let listing of allListings){ %>
+            <div class="col">
+                <div class="listing-card" style="position: relative;">
+                    <a href="/listings/<%= listing.id %>" class="listing-link">
+                    <img src="<%= listing.image.url %>" class="card-img-top" alt="listing-image" style="height: 20rem">
+                        <div class="card-img-overlay"></div>
+        <div class="card-body">
+        <p class="card-text"><b><%= listing.title %></b>
+        <br>
+        &#8377; <%= listing.price.toLocaleString("en-IN") %>/night
+        <i class="tax-info">&nbsp; &nbsp; +18% GST</i>
+        </p>
+    </div>
+    </a>
+</div>
+        </div>
+        <% }%>
+    </div>
+
+    <script>
+        let taxSwitch = document.getElementById("switchCheckDefault");
+        taxSwitch.addEventListener("click", () => {
+            let taxInfo = document.getElementsByClassName("tax-info");
+            for(info of taxInfo){
+                if(info.style.display != "inline"){
+                    info.style.display = "inline";
+                }else{
+                    info.style.display = "none";
+                }
+            }
+        })
+    </script>

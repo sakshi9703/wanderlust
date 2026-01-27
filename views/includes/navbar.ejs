@@ -1,0 +1,127 @@
+<style>
+  .btn-search {
+  display: inline-flex;              /* 🔥 keeps icon + text inline */
+  align-items: center;               /* vertical alignment */
+  justify-content: center;
+  gap: 0.4rem;                       /* space between icon & text */
+
+  background-color: #ff385c;         /* Airbnb-style accent */
+  color: #fff;
+  border-radius: 999px;              /* pill shape */
+  padding: 0.5rem 1.5rem;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+
+  white-space: nowrap;               /* prevents line break */
+  transition: background-color 0.2s ease,
+              box-shadow 0.2s ease,
+              transform 0.15s ease;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Hover */
+.btn-search:hover {
+  background-color: #e03150;
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* Active (click) */
+.btn-search:active {
+  transform: scale(0.96);
+}
+
+/* Focus (accessibility) */
+.btn-search:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.25rem rgba(255, 56, 92, 0.4);
+}
+
+/* Icon size control */
+.btn-search i {
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+/* Mobile optimization */
+@media (max-width: 576px) {
+  .btn-search {
+    padding: 0.45rem 1.2rem;
+    font-size: 0.85rem;
+  }
+}
+.search-input {
+  border-radius: 999px;              /* pill shape */
+  padding: 0.5rem 1.2rem;
+  font-size: 0.95rem;
+  border: 1px solid #ddd;
+
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
+
+  min-width: 220px;
+}
+
+/* Placeholder */
+.search-input::placeholder {
+  color: #999;
+  font-weight: 400;
+}
+
+/* Focus state */
+.search-input:focus {
+  border-color: #ff385c;
+  box-shadow: 0 0 0 0.2rem rgba(255, 56, 92, 0.25);
+  outline: none;
+}
+
+/* Hover */
+.search-input:hover {
+  border-color: #ccc;
+}
+
+/* Mobile friendly */
+@media (max-width: 576px) {
+  .search-input {
+    min-width: 160px;
+    font-size: 0.85rem;
+    padding: 0.45rem 1rem;
+  }
+}
+</style>
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listings">Explore</a>
+      </div>
+      <div class="navbar-nav ms-auto">
+        <form class="d-flex" role="search">
+      <input class="form-control me-2 search-input" type="search" placeholder="Search Destinations" aria-label="Search"/>
+      <button class="btn btn-search" type="submit">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <span>Search</span>
+</button>
+    </form>
+      </div>
+      <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/listings/new">Airbnb your home</a>
+        <% if(!currUser){ %>
+            <a class="nav-link" href="/signup"><b>Sign up</b></a>
+            <a class="nav-link" href="/login"><b>Log in</b></a>
+        <%}%> <% if(currUser){ %>
+            <a class="nav-link" href="/logout">Logout</a>
+        <%} %>
+      </div>
+    </div>
+  </div>
+</nav>
